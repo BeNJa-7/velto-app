@@ -1,6 +1,6 @@
 // Velto Dueño: guarda la app en el celular para que abra rápido.
 // Los datos del negocio NUNCA se guardan acá: siempre se piden a la nube.
-const CACHE = 'velto-duenio-v1'
+const CACHE = 'velto-duenio-v2'
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => {
@@ -27,6 +27,6 @@ self.addEventListener('fetch', (e) => {
         }
         return res
       })
-      .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./index.html') || caches.match('./')))
   )
 })
